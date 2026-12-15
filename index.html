@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEURAL AI؛ دانشنامه فارسی هوش مصنوعی، تاریخچه، ابزارها، آموزش و آینده AI.">
+  <meta name="theme-color" content="#080b16">
+  <title>NEURAL AI | دانشنامه هوش مصنوعی</title>
+  <style>
+    :root {
+      --bg: #080b16;
+      --surface: #10182b;
+      --surface-2: #17233b;
+      --text: #eef3ff;
+      --muted: #a6b3cf;
+      --purple: #9b7cff;
+      --cyan: #51e4ed;
+      --pink: #f27bcb;
+      --line: rgba(159,180,225,.16);
+      --shadow: 0 18px 60px rgba(0,0,0,.28);
+      --radius: 22px;
+      --max-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(119,76,255,.17), transparent 28rem),
+        radial-gradient(circle at 90% 30%, rgba(35,198,218,.10), transparent 26rem),
+        var(--bg);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.9;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    img { max-width: 100%; }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 36px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8,11,22,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: white;
+      font-size: 21px;
+      background: linear-gradient(135deg,#7a5cff,#22d3df);
+      box-shadow: 0 0 28px rgba(130,102,255,.36);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .hero {
+      padding: 88px 0 65px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      color: #d7ceff;
+      background: rgba(155,124,255,.12);
+      border: 1px solid rgba(155,124,255,.3);
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
+    }
+
+    h1,h2,h3,p { margin-top: 0; }
+
+    h1 {
+      margin: 20px 0;
+      font-size: clamp(36px,6vw,66px);
+      line-height: 1.35;
+      letter-spacing: -1.5px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg,#a68aff,#56e6ec,#f18bcf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 11px 18px;
+      color: #08101b;
+      background: linear-gradient(110deg,#a58aff,#55e5e9);
+      font-weight: 800;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(85,229,233,.16);
+    }
+
+    .btn.secondary {
+      color: var(--text);
+      border-color: var(--line);
+      background: rgba(255,255,255,.04);
+    }
+
+    .hero-art {
+      min-height: 350px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      width: min(330px,80vw);
+      aspect-ratio: 1;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(155,124,255,.35);
+      border-radius: 50%;
+      box-shadow: 0 0 70px rgba(123,92,255,.16), inset 0 0 60px rgba(81,228,237,.06);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .orbit::before,.orbit::after {
+      content: "";
+      position: absolute;
+      inset: 25px;
+      border: 1px dashed rgba(81,228,237,.38);
+      border-radius: 50%;
+      transform: rotateX(65deg) rotate(25deg);
+    }
+
+    .orbit::after {
+      inset: 54px;
+      transform: rotateY(65deg) rotate(-35deg);
+      border-color: rgba(242,123,203,.45);
+    }
+
+    .core {
+      width: 142px;
+      height: 142px;
+      display: grid;
+      place-items: center;
+      border-radius: 38px;
+      color: white;
+      font-size: 62px;
+      background: linear-gradient(145deg,#785cff,#19b9d1);
+      box-shadow: 0 0 70px rgba(114,94,255,.52);
+      transform: rotate(-8deg);
+    }
+
+    .float-tag {
+      position: absolute;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: #d9e8ff;
+      background: rgba(17,26,46,.92);
+      box-shadow: var(--shadow);
+      font-size: 12px;
+    }
+
+    .tag-one { top: 13%; right: 0; }
+    .tag-two { bottom: 15%; left: 0; }
+    .tag-three { bottom: 2%; right: 26%; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+      margin-top: 38px;
+    }
+
+    .stat {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 24px;
+    }
+
+    .stat span { color: var(--muted); font-size: 11px; }
+
+    .section {
+      padding: 76px 0;
+      border-top: 1px solid rgba(159,180,225,.08);
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .section-title {
+      margin: 8px 0 10px;
+      font-size: clamp(26px,4vw,38px);
+      line-height: 1.5;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg,rgba(20,31,54,.92),rgba(13,20,36,.92));
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 15px;
+      color: var(--cyan);
+      background: rgba(81,228,237,.09);
+      font-size: 22px;
+    }
+
+    .card h3 { margin-bottom: 8px; font-size: 17px; }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+
+    .notice {
+      padding: 18px 20px;
+      border-right: 3px solid var(--cyan);
+      border-radius: 14px;
+      color: #d4e5f7;
+      background: rgba(81,228,237,.07);
+    }
+
+    .timeline { display: grid; gap: 18px; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .timeline-year {
+      padding: 8px 10px;
+      border: 1px solid rgba(155,124,255,.35);
+      border-radius: 12px;
+      color: #cbbcff;
+      background: rgba(155,124,255,.1);
+      text-align: center;
+      font-weight: 900;
+    }
+
+    .timeline-content {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .timeline-content h3 { margin-bottom: 4px; font-size: 16px; }
+    .timeline-content p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+
+    .tool-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .search {
+      width: min(420px,100%);
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: none;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .search:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(155,124,255,.12);
+    }
+
+    .tool-card { display: flex; flex-direction: column; min-height: 245px; }
+    .tool-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .tool-logo {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      color: white;
+      background: linear-gradient(135deg,#6e5cff,#1baec5);
+      font-weight: 900;
+      font-size: 18px;
+    }
+
+    .tool-top h3 { margin: 0; }
+    .tool-top small { color: var(--muted); }
+    .tool-card p { flex: 1; }
+
+    .tool-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .steps { counter-reset: step; display: grid; gap: 13px; }
+
+    .step {
+      position: relative;
+      padding: 18px 64px 18px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: #09111c;
+      background: linear-gradient(135deg,var(--purple),var(--cyan));
+      font-weight: 900;
+    }
+
+    .step h3 { margin-bottom: 5px; font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .prompt-box {
+      padding: 20px;
+      border: 1px solid rgba(155,124,255,.28);
+      border-radius: 18px;
+      background: rgba(155,124,255,.07);
+    }
+
+    .prompt-example {
+      display: block;
+      margin: 12px 0;
+      padding: 14px;
+      border-radius: 12px;
+      color: #dceaff;
+      background: #080e1d;
+      direction: rtl;
+      white-space: normal;
+    }
+
+    .copy-btn {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--text);
+      background: var(--surface-2);
+      font-size: 12px;
+    }
+
+    .future-panel {
+      padding: 30px;
+      border: 1px solid rgba(81,228,237,.2);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 85% 10%,rgba(81,228,237,.13),transparent 20rem),
+        linear-gradient(135deg,#111b31,#15132b);
+    }
+
+    .future-panel ul { padding-right: 20px; color: var(--muted); }
+    .future-panel li { margin: 8px 0; }
+
+    .accordion { display: grid; gap: 10px; }
+
+    .accordion-item {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 16px 18px;
+      border: 0;
+      color: var(--text);
+      background: transparent;
+      text-align: right;
+      font-weight: 800;
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 0 18px 17px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .accordion-item.open .accordion-panel { display: block; }
+
+    .glossary-list {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 10px;
+    }
+
+    .glossary-item {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .glossary-item strong { display: block; color: #c9baff; font-size: 14px; }
+    .glossary-item span { color: var(--muted); font-size: 12px; }
+
+    .quiz {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+
+    .quiz-question { margin-bottom: 16px; font-weight: 800; }
+    .quiz-options { display: grid; gap: 9px; }
+
+    .quiz-option {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: rgba(255,255,255,.025);
+      text-align: right;
+    }
+
+    .quiz-option:hover { border-color: var(--purple); }
+    .quiz-option.selected { border-color: var(--cyan); background: rgba(81,228,237,.09); }
+
+    .quiz-result {
+      min-height: 28px;
+      margin-top: 15px;
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .source-list { display: grid; gap: 10px; }
+    .source-list a { color: var(--cyan); text-decoration: underline; text-underline-offset: 4px; }
+
+    .footer {
+      padding: 42px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: #060912;
+    }
+
+    .footer-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; }
+    .footer p { max-width: 560px; font-size: 13px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 12px; }
+
+    .back-top {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 10;
+      width: 46px;
+      height: 46px;
+      display: none;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      color: #07101a;
+      background: linear-gradient(135deg,var(--purple),var(--cyan));
+      box-shadow: var(--shadow);
+      font-size: 20px;
+    }
+
+    .back-top.visible { display: grid; }
+    .empty-state {
+      display: none;
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+    }
+
+    .muted { color: var(--muted); }
+    .small-note { color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 300px; }
+      .grid-4 { grid-template-columns: repeat(2,1fr); }
+      .grid-3 { grid-template-columns: repeat(2,1fr); }
+      .nav-links { gap: 10px; font-size: 11px; }
+    }
+
+    @media (max-width: 650px) {
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 22px 20px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(8,11,22,.98);
+      }
+      .nav-links.show { display: flex; }
+      .nav-links a { padding: 7px 0; }
+      .hero { padding-top: 54px; }
+      .stats { grid-template-columns: 1fr; }
+      .grid-2,.grid-3,.grid-4,.glossary-list,.footer-grid { grid-template-columns: 1fr; }
+      .tool-toolbar { align-items: stretch; flex-direction: column; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .timeline-year { width: 105px; }
+      .section { padding: 54px 0; }
+      .future-panel { padding: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="صفحه اصلی نئورال ای‌آی">
+        <span class="brand-mark">✦</span>
+        <span>NEURAL AI<small>دانشنامه هوش مصنوعی</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">هوش مصنوعی چیست؟</a>
+        <a href="#history">تاریخچه</a>
+        <a href="#tools">ابزارها</a>
+        <a href="#learn">آموزش</a>
+        <a href="#future">آینده</a>
+        <a href="#glossary">واژه‌نامه</a>
+        <a href="#quiz">آزمون</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span class="pulse"></span> راهنمای فارسی دنیای هوش مصنوعی</span>
+          <h1>آینده همین‌جاست؛<br><span class="gradient-text">هوشمندتر فکر کن.</span></h1>
+          <p class="hero-copy">
+            از مفاهیم پایه تا ابزارهای پیشرفته، از تاریخچه تا آینده؛
+            اینجا نقطه شروعی برای شناخت هوش مصنوعی و یادگیری استفاده مسئولانه از آن است.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#about">شروع یادگیری ←</a>
+            <a class="btn secondary" href="#tools">دیدن ابزارها</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>۰ تا ۱۰۰</strong><span>مسیر یادگیری از پایه</span></div>
+            <div class="stat"><strong>AI</strong><span>دانش و فناوری</span></div>
+            <div class="stat"><strong>∞</strong><span>ایده برای کشف‌کردن</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="تصویر انتزاعی شبکه هوش مصنوعی">
+          <div class="orbit"><div class="core">✧</div></div>
+          <span class="float-tag tag-one">Machine Learning</span>
+          <span class="float-tag tag-two">Neural Networks</span>
+          <span class="float-tag tag-three">Generative AI</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 / INTRODUCTION</span>
+          <h2 class="section-title">هوش مصنوعی چیست؟</h2>
+          <p class="section-desc">
+            هوش مصنوعی شاخه‌ای از علوم کامپیوتر است که سیستم‌هایی می‌سازد تا
+            وظایفی مانند تشخیص الگو، پیش‌بینی، فهم زبان، تصمیم‌یار‌ی و تولید محتوا را انجام دهند.
+          </p>
+        </div>
+        <div class="grid-2">
+          <article class="card"><div class="card-icon">◈</div><h3>هوش مصنوعی (AI)</h3><p>اصطلاحی گسترده برای روش‌ها و سامانه‌هایی که بخشی از توانایی‌های شناختی مانند استدلال، برنامه‌ریزی، ادراک یا زبان را شبیه‌سازی می‌کنند.</p></article>
+          <article class="card"><div class="card-icon">⌁</div><h3>یادگیری ماشین (Machine Learning)</h3><p>رویکردی که در آن مدل با بررسی نمونه‌ها و داده‌ها، الگوهایی را یاد می‌گیرد و برای داده‌های تازه پیش‌بینی یا دسته‌بندی انجام می‌دهد.</p></article>
+          <article class="card"><div class="card-icon">▦</div><h3>یادگیری عمیق (Deep Learning)</h3><p>زیرمجموعه‌ای از یادگیری ماشین که از شبکه‌های عصبی چندلایه برای یادگیری الگوهای پیچیده در تصویر، صدا، متن و داده‌های دیگر استفاده می‌کند.</p></article>
+          <article class="card"><div class="card-icon">✧</div><h3>هوش مصنوعی مولد (Generative AI)</h3><p>مدل‌هایی که می‌توانند بر اساس ورودی کاربر، محتوای تازه‌ای مانند متن، تصویر، صدا، ویدئو یا کد تولید کنند.</p></article>
+        </div>
+        <div class="notice" style="margin-top:20px"><strong>نکته مهم:</strong> هوش مصنوعی لزوماً مانند انسان فکر یا درک نمی‌کند. خروجی یک مدل می‌تواند مفید و قانع‌کننده باشد، اما همچنان اشتباه یا ناقص باشد.</div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 / HOW IT WORKS</span>
+          <h2 class="section-title">هوش مصنوعی چگونه کار می‌کند؟</h2>
+          <p class="section-desc">روش کار به نوع سیستم بستگی دارد؛ اما بسیاری از مدل‌های یادگیری ماشین از داده، آموزش، ارزیابی و استفاده برای پیش‌بینی یا تولید خروجی بهره می‌برند.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><div class="card-icon">01</div><h3>داده و نمونه‌ها</h3><p>نمونه‌های مناسب به مدل داده می‌شوند تا ویژگی‌ها و الگوهای موجود در آن‌ها را بررسی کند.</p></article>
+          <article class="card"><div class="card-icon">02</div><h3>آموزش مدل</h3><p>الگوریتم پارامترهای مدل را تنظیم می‌کند تا خطا در یک وظیفه مشخص کاهش پیدا کند.</p></article>
+          <article class="card"><div class="card-icon">03</div><h3>ارزیابی و استفاده</h3><p>مدل با داده‌های ارزیابی سنجیده می‌شود و سپس برای پیش‌بینی یا تولید خروجی به کار می‌رود.</p></article>
+        </div>
+        <div class="notice" style="margin-top:20px">مدل‌های زبانی بزرگ معمولاً با پیش‌بینی ادامه محتمل متن آموزش می‌بینند. این توضیح ساده‌شده است و همه جزئیات معماری، آموزش و تنظیم آن‌ها را پوشش نمی‌دهد.</div>
+      </div>
+    </section>
+
+    <section class="section" id="history">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">03 / HISTORY</span>
+          <h2 class="section-title">سفر تاریخی هوش مصنوعی</h2>
+          <p class="section-desc">هوش مصنوعی یک‌شبه به وجود نیامد؛ نتیجه دهه‌ها پژوهش در منطق، ریاضیات، علوم کامپیوتر، آمار و علوم شناختی است.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item"><div class="timeline-year">۱۹۵۰</div><div class="timeline-content"><h3>پرسش آلن تورینگ</h3><p>آلن تورینگ در مقاله «ماشین محاسباتی و هوش» درباره امکان رفتار هوشمندانه ماشین‌ها بحث کرد و آزمونی برای بررسی رفتار مکالمه‌ای پیشنهاد داد.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">۱۹۵۶</div><div class="timeline-content"><h3>کارگاه دارتموث</h3><p>کارگاه دارتموث نقطه عطفی در شکل‌گیری هوش مصنوعی به‌عنوان یک حوزه پژوهشی شناخته می‌شود. اصطلاح Artificial Intelligence در پیشنهاد این کارگاه به کار رفت.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">۱۹۶۰–۱۹۷۰</div><div class="timeline-content"><h3>برنامه‌های حل مسئله</h3><p>پژوهشگران روی اثبات قضیه‌ها، بازی‌ها، پردازش زبان و روش‌های جست‌وجو برای حل مسئله کار کردند.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">۱۹۸۰</div><div class="timeline-content"><h3>سیستم‌های خبره</h3><p>سامانه‌هایی با قواعد تخصصی در حوزه‌هایی مانند مهندسی و پزشکی برای کمک به تصمیم‌گیری توسعه یافتند.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">۱۹۹۷</div><div class="timeline-content"><h3>Deep Blue</h3><p>سامانه شطرنج IBM در مسابقه‌ای مشهور گری کاسپاروف، قهرمان جهان، را شکست داد و توجه عمومی را به توان محاسباتی ماشین‌ها جلب کرد.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">۲۰۱۰–۲۰۱۶</div><div class="timeline-content"><h3>پیشرفت یادگیری عمیق</h3><p>داده‌های بیشتر، سخت‌افزار قدرتمندتر و روش‌های بهتر آموزش باعث پیشرفت چشمگیر شبکه‌های عصبی در تصویر، گفتار و زبان شدند.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">۲۰۲۲</div><div class="timeline-content"><h3>گسترش عمومی هوش مصنوعی مولد</h3><p>عرضه عمومی ChatGPT استفاده روزمره از دستیارهای مکالمه‌ای را به شکل گسترده‌ای در معرض دید عموم قرار داد.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">۲۰۲۳–۲۰۲۶</div><div class="timeline-content"><h3>مدل‌های چندوجهی و دستیارهای پیشرفته</h3><p>مدل‌ها در کار با متن، تصویر، صدا، ویدئو و وظایف پیچیده‌تر پیشرفت کرده‌اند. میزان توانایی و دسترسی هر ابزار به نسخه و شرایط استفاده وابسته است.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="types">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">04 / CATEGORIES</span><h2 class="section-title">انواع و شاخه‌های هوش مصنوعی</h2><p class="section-desc">این دسته‌بندی‌ها کمک می‌کنند بفهمیم هر فناوری برای چه مسئله‌ای ساخته شده است.</p></div>
+        <div class="grid-3">
+          <article class="card"><div class="card-icon">⌕</div><h3>پردازش زبان طبیعی</h3><p>کار با زبان انسان؛ مانند ترجمه، خلاصه‌سازی، پاسخ‌گویی و تحلیل متن.</p></article>
+          <article class="card"><div class="card-icon">▧</div><h3>بینایی ماشین</h3><p>تحلیل تصویر و ویدئو؛ مانند تشخیص اشیا، بخش‌بندی تصویر و بررسی تصاویر پزشکی.</p></article>
+          <article class="card"><div class="card-icon">♫</div><h3>پردازش گفتار و صدا</h3><p>تشخیص گفتار، تبدیل متن به صدا، جداسازی صدا و تحلیل سیگنال‌های صوتی.</p></article>
+          <article class="card"><div class="card-icon">◉</div><h3>رباتیک</h3><p>ترکیب حسگرها، کنترل و الگوریتم‌ها برای کمک به ربات‌ها در درک محیط و انجام وظایف.</p></article>
+          <article class="card"><div class="card-icon">⌘</div><h3>یادگیری تقویتی</h3><p>یادگیری رفتار از راه تعامل با محیط و دریافت پاداش یا بازخورد تعریف‌شده.</p></article>
+          <article class="card"><div class="card-icon">✧</div><h3>مدل‌های مولد</h3><p>ساخت نمونه‌های تازه از متن، تصویر، موسیقی، صدا یا کد بر اساس الگوهای آموخته‌شده.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">05 / AI TOOLS</span><h2 class="section-title">ابزارهای شناخته‌شده هوش مصنوعی</h2><p class="section-desc">هر ابزار برای همه کارها بهترین نیست. انتخاب ابزار باید بر اساس نیاز، کیفیت خروجی، حریم خصوصی، هزینه و شرایط استفاده انجام شود.</p></div>
+        <div class="tool-toolbar">
+          <input class="search" id="toolSearch" type="search" placeholder="نام ابزار یا کاربرد را جست‌وجو کن..." aria-label="جست‌وجوی ابزارها">
+          <span id="toolCount" class="small-note">۶ ابزار</span>
+        </div>
+        <div class="grid-3" id="toolGrid">
+          <article class="card tool-card" data-search="chatgpt openai متن گفتگو تحقیق کدنویسی">
+            <div class="tool-top"><div class="tool-logo">G</div><div><h3>ChatGPT</h3><small>OpenAI</small></div></div>
+            <p>دستیار مکالمه‌ای برای توضیح مفاهیم، ایده‌پردازی، نوشتن، تحلیل فایل و تصویر و کمک به برنامه‌نویسی؛ امکانات دقیق به نسخه و حساب کاربری وابسته است.</p>
+            <a class="tool-link" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">وب‌سایت رسمی ↗</a>
+          </article>
+          <article class="card tool-card" data-search="gemini google متن تصویر تحقیق">
+            <div class="tool-top"><div class="tool-logo">✦</div><div><h3>Gemini</h3><small>Google</small></div></div>
+            <p>خانواده دستیارها و مدل‌های گوگل برای گفتگو، کمک به نوشتن، تحلیل و کار با ورودی‌های مختلف در تجربه‌های پشتیبانی‌شده.</p>
+            <a class="tool-link" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">وب‌سایت رسمی ↗</a>
+          </article>
+          <article class="card tool-card" data-search="claude anthropic نوشتن تحلیل کدنویسی">
+            <div class="tool-top"><div class="tool-logo">C</div><div><h3>Claude</h3><small>Anthropic</small></div></div>
+            <p>دستیار هوش مصنوعی برای نوشتن، تحلیل متن، کار با اسناد و کمک به برنامه‌نویسی؛ قابلیت‌ها بر اساس محصول و طرح تغییر می‌کنند.</p>
+            <a class="tool-link" href="https://claude.ai" target="_blank" rel="noopener noreferrer">وب‌سایت رسمی ↗</a>
+          </article>
+          <article class="card tool-card" data-search="copilot microsoft بهره وری برنامه نویسی">
+            <div class="tool-top"><div class="tool-logo">M</div><div><h3>Microsoft Copilot</h3><small>Microsoft</small></div></div>
+            <p>دستیار هوشمند مایکروسافت برای کمک به پرسش‌وپاسخ، تولید محتوا و برخی جریان‌های کاری دیجیتال.</p>
+            <a class="tool-link" href="https://copilot.microsoft.com" target="_blank" rel="noopener noreferrer">وب‌سایت رسمی ↗</a>
+          </article>
+          <article class="card tool-card" data-search="midjourney تصویر هنر طراحی">
+            <div class="tool-top"><div class="tool-logo">✺</div><div><h3>Midjourney</h3><small>تولید تصویر</small></div></div>
+            <p>ابزاری شناخته‌شده برای تولید تصویر از توضیحات متنی و آزمایش سبک‌های بصری و ایده‌های هنری.</p>
+            <a class="tool-link" href="https://www.midjourney.com" target="_blank" rel="noopener noreferrer">وب‌سایت رسمی ↗</a>
+          </article>
+          <article class="card tool-card" data-search="perplexity تحقیق جستجو منبع">
+            <div class="tool-top"><div class="tool-logo">P</div><div><h3>Perplexity</h3><small>جست‌وجو و تحقیق</small></div></div>
+            <p>ابزاری برای جست‌وجو و جمع‌بندی اطلاعات وب با ارجاع به منابع؛ همچنان باید اعتبار منابع بررسی شود.</p>
+            <a class="tool-link" href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer">وب‌سایت رسمی ↗</a>
+          </article>
+        </div>
+        <div class="empty-state" id="emptyTools">ابزاری با این عبارت پیدا نشد. عبارت دیگری را امتحان کن.</div>
+      </div>
+    </section>
+
+    <section class="section" id="learn">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">06 / LEARNING PATH</span><h2 class="section-title">چگونه کار با هوش مصنوعی را یاد بگیریم؟</h2><p class="section-desc">یادگیری را با یک مسئله واقعی شروع کن. لازم نیست در روز اول همه ابزارها یا اصطلاحات را بشناسی.</p></div>
+        <div class="steps">
+          <article class="step"><h3>مفاهیم پایه را یاد بگیر</h3><p>تفاوت AI، یادگیری ماشین، یادگیری عمیق و هوش مصنوعی مولد را بفهم.</p></article>
+          <article class="step"><h3>یک ابزار را انتخاب کن</h3><p>برای شروع، یک دستیار متنی را انتخاب کن و امکانات و محدودیت‌هایش را بشناس.</p></article>
+          <article class="step"><h3>درخواست روشن بنویس</h3><p>هدف، زمینه، مخاطب، قالب پاسخ و محدودیت‌های مهم را مشخص کن.</p></article>
+          <article class="step"><h3>خروجی را ارزیابی کن</h3><p>ادعاهای مهم را با منابع معتبر بررسی کن و از مدل بخواه فرض‌ها و عدم قطعیت‌ها را روشن کند.</p></article>
+          <article class="step"><h3>تمرین و پروژه بساز</h3><p>یک خلاصه آموزشی، صفحه وب ساده، برنامه مطالعه یا مجموعه پرسش‌وپاسخ بساز.</p></article>
+          <article class="step"><h3>مسئولانه استفاده کن</h3><p>اطلاعات شخصی یا محرمانه را بی‌دلیل وارد نکن و قوانین مدرسه، کار یا سرویس را رعایت کن.</p></article>
+        </div>
+        <div class="prompt-box" style="margin-top:22px">
+          <h3>فرمول ساده نوشتن پرامپت بهتر</h3>
+          <p class="muted" style="font-size:13px">نقش + هدف + زمینه + قالب + محدودیت</p>
+          <code class="prompt-example" id="promptExample">«مثل یک معلم صبور عمل کن. مفهوم شبکه عصبی را برای یک مبتدی توضیح بده. از یک مثال روزمره استفاده کن، پاسخ را در پنج بخش بنویس و در پایان سه سؤال تمرینی بده.»</code>
+          <button class="copy-btn" id="copyPrompt">کپی نمونه پرامپت</button>
+          <span id="copyStatus" style="color:var(--cyan);font-size:12px;margin-right:8px" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="uses">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">07 / APPLICATIONS</span><h2 class="section-title">کاربردهای هوش مصنوعی در زندگی</h2><p class="section-desc">هوش مصنوعی در بسیاری از حوزه‌ها نقش کمک‌کننده دارد؛ اما در کاربردهای حساس به نظارت متخصصان نیاز است.</p></div>
+        <div class="grid-4">
+          <article class="card"><div class="card-icon">＋</div><h3>پزشکی و سلامت</h3><p>کمک به تحلیل تصاویر، پژوهش دارویی و پشتیبانی از تصمیم متخصصان.</p></article>
+          <article class="card"><div class="card-icon">⌂</div><h3>آموزش</h3><p>توضیح مفاهیم، تمرین شخصی‌سازی‌شده و کمک به طراحی محتوای آموزشی.</p></article>
+          <article class="card"><div class="card-icon">▤</div><h3>کسب‌وکار</h3><p>تحلیل داده، پشتیبانی مشتری، خلاصه‌سازی و خودکارسازی برخی کارها.</p></article>
+          <article class="card"><div class="card-icon">⌘</div><h3>علم و پژوهش</h3><p>کمک به تحلیل مجموعه‌داده‌ها، یافتن الگوها و پیشنهاد مسیرهای تحقیق.</p></article>
+          <article class="card"><div class="card-icon">♫</div><h3>هنر و رسانه</h3><p>کمک به ایده‌پردازی، طراحی، ویرایش و تولید محتوای چندرسانه‌ای.</p></article>
+          <article class="card"><div class="card-icon">⌁</div><h3>حمل‌ونقل</h3><p>پیش‌بینی ترافیک، بهینه‌سازی مسیرها و پشتیبانی از سامانه‌های حمل‌ونقل.</p></article>
+          <article class="card"><div class="card-icon">♧</div><h3>کشاورزی</h3><p>پایش محصولات، تحلیل تصاویر مزرعه و کمک به مدیریت منابع.</p></article>
+          <article class="card"><div class="card-icon">⌬</div><h3>محیط زیست</h3><p>تحلیل داده‌های آب‌وهوا، پایش اکوسیستم‌ها و مدل‌سازی محیطی.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="future">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">08 / THE FUTURE</span><h2 class="section-title">آینده هوش مصنوعی چه خواهد شد؟</h2><p class="section-desc">آینده قطعی نیست. پژوهش و تجربه امروز می‌توانند روندها را نشان دهند، اما پیش‌بینی دقیق سرعت و پیامدهای آن دشوار است.</p></div>
+        <div class="future-panel">
+          <h3>روندهایی که ارزش دنبال‌کردن دارند</h3>
+          <ul>
+            <li>مدل‌های چندوجهی که متن، تصویر، صدا و ویدئو را با هم پردازش می‌کنند.</li>
+            <li>دستیارهایی که می‌توانند در انجام چندمرحله‌ای کارها کمک کنند.</li>
+            <li>کاربرد گسترده‌تر AI در پژوهش علمی و توسعه نرم‌افزار.</li>
+            <li>نیاز بیشتر به ارزیابی مستقل، شفافیت و امنیت سامانه‌ها.</li>
+            <li>تغییر برخی وظایف شغلی و افزایش اهمیت مهارت‌های انسانی و دیجیتال.</li>
+            <li>اهمیت بیشتر قوانین، حریم خصوصی و پاسخ‌گویی سازمان‌ها.</li>
+          </ul>
+          <div class="notice">آینده بهتر فقط با فناوری قوی‌تر ساخته نمی‌شود؛ آموزش، عدالت، ایمنی، شفافیت و نظارت انسانی نیز اهمیت دارند.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ethics">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">09 / RESPONSIBLE AI</span><h2 class="section-title">اخلاق، امنیت و استفاده مسئولانه</h2><p class="section-desc">استفاده هوشمندانه یعنی شناخت توانایی‌ها و محدودیت‌ها، نه اعتماد بی‌چون‌وچرا.</p></div>
+        <div class="accordion">
+          <div class="accordion-item open">
+            <button class="accordion-trigger" aria-expanded="true">آیا پاسخ هوش مصنوعی همیشه درست است؟<span>＋</span></button>
+            <div class="accordion-panel">خیر. مدل‌ها ممکن است اطلاعات نادرست، قدیمی یا ساختگی ارائه کنند. برای موضوعات مهم، پاسخ را با منابع معتبر و مستقل بررسی کن.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">چه اطلاعاتی را نباید وارد ابزارها کنیم؟<span>＋</span></button>
+            <div class="accordion-panel">رمز عبور، اطلاعات مالی، نشانی دقیق، مدارک شناسایی و اطلاعات خصوصی خود یا دیگران را بدون ضرورت و بررسی سیاست حریم خصوصی سرویس وارد نکن.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">سوگیری در هوش مصنوعی یعنی چه؟<span>＋</span></button>
+            <div class="accordion-panel">اگر داده‌ها یا روش طراحی یک سیستم بازتاب‌دهنده عدم تعادل‌های موجود باشند، خروجی آن نیز ممکن است برای برخی گروه‌ها ناعادلانه یا کم‌دقت باشد.</div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">آیا هوش مصنوعی جای همه شغل‌ها را می‌گیرد؟<span>＋</span></button>
+            <div class="accordion-panel">پاسخ ساده و قطعی وجود ندارد. برخی وظایف ممکن است خودکار شوند، برخی شغل‌ها تغییر کنند و نقش‌های تازه‌ای شکل بگیرند. یادگیری مداوم و مهارت‌های انسانی اهمیت دارند.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="glossary">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">10 / GLOSSARY</span><h2 class="section-title">واژه‌نامه هوش مصنوعی</h2><p class="section-desc">اصطلاحات پرکاربرد را کوتاه و ساده یاد بگیر.</p></div>
+        <div class="tool-toolbar">
+          <input class="search" id="glossarySearch" type="search" placeholder="جست‌وجوی اصطلاح..." aria-label="جست‌وجوی واژه‌نامه">
+          <span class="small-note" id="glossaryCount">۱۲ اصطلاح</span>
+        </div>
+        <div class="glossary-list" id="glossaryList">
+          <div class="glossary-item" data-term="الگوریتم algorithm"><strong>Algorithm — الگوریتم</strong><span>مجموعه‌ای از دستورها و مراحل برای حل یک مسئله.</span></div>
+          <div class="glossary-item" data-term="مدل model"><strong>Model — مدل</strong><span>سامانه‌ای که از داده یا قواعد برای تولید پیش‌بینی یا خروجی استفاده می‌کند.</span></div>
+          <div class="glossary-item" data-term="داده data"><strong>Data — داده</strong><span>اطلاعات یا نمونه‌هایی که برای آموزش، ارزیابی یا استفاده از مدل به کار می‌روند.</span></div>
+          <div class="glossary-item" data-term="پرامپت prompt"><strong>Prompt — پرامپت</strong><span>دستور، پرسش یا ورودی‌ای که به مدل داده می‌شود.</span></div>
+          <div class="glossary-item" data-term="توکن token"><strong>Token — توکن</strong><span>واحدی از متن که مدل زبانی هنگام پردازش متن با آن کار می‌کند.</span></div>
+          <div class="glossary-item" data-term="شبکه عصبی neural network"><strong>Neural Network — شبکه عصبی</strong><span>مدلی محاسباتی با لایه‌هایی از واحدهای به‌هم‌پیوسته.</span></div>
+          <div class="glossary-item" data-term="آموزش training"><strong>Training — آموزش</strong><span>فرایند تنظیم پارامترهای مدل با استفاده از داده‌ها.</span></div>
+          <div class="glossary-item" data-term="استنتاج inference"><strong>Inference — استنتاج</strong><span>استفاده از مدل آموزش‌دیده برای تولید پاسخ یا پیش‌بینی.</span></div>
+          <div class="glossary-item" data-term="توهم hallucination"><strong>Hallucination — توهم مدل</strong><span>تولید پاسخی نادرست یا بی‌پشتوانه که ممکن است درست به نظر برسد.</span></div>
+          <div class="glossary-item" data-term="چندوجهی multimodal"><strong>Multimodal — چندوجهی</strong><span>توانایی کار با چند نوع داده مانند متن، تصویر و صدا.</span></div>
+          <div class="glossary-item" data-term="سوگیری bias"><strong>Bias — سوگیری</strong><span>تمایل سیستم به خروجی‌های ناعادلانه یا نامتوازن در شرایطی خاص.</span></div>
+          <div class="glossary-item" data-term="مدل زبانی بزرگ llm"><strong>LLM — مدل زبانی بزرگ</strong><span>مدل زبانی آموزش‌دیده روی حجم زیادی از داده متنی.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">11 / QUICK QUIZ</span><h2 class="section-title">آزمون کوتاه دانش هوش مصنوعی</h2><p class="section-desc">سه پرسش را پاسخ بده و نتیجه‌ات را ببین.</p></div>
+        <div class="quiz">
+          <div id="quizArea"></div>
+          <div class="quiz-result" id="quizResult" aria-live="polite"></div>
+          <button class="btn" id="nextQuestion" type="button">شروع آزمون</button>
+          <button class="btn secondary" id="restartQuiz" type="button" style="display:none">تکرار آزمون</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">12 / FURTHER READING</span><h2 class="section-title">منابع برای مطالعه بیشتر</h2><p class="section-desc">برای تحقیق جدی‌تر، سراغ منابع دانشگاهی، سازمان‌های معتبر و مستندات رسمی برو.</p></div>
+        <div class="card source-list">
+          <a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener noreferrer">IBM — آشنایی با هوش مصنوعی</a>
+          <a href="https://ai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford AI Lab — پژوهش‌های هوش مصنوعی</a>
+          <a href="https://hai.stanford.edu/ai-index" target="_blank" rel="noopener noreferrer">Stanford AI Index — گزارش شاخص هوش مصنوعی</a>
+          <a href="https://www.nist.gov/artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST — هوش مصنوعی و مدیریت ریسک</a>
+          <a href="https://www.oecd.org/en/topics/sub-issues/ai-principles.html" target="_blank" rel="noopener noreferrer">OECD — اصول هوش مصنوعی</a>
+          <a href="https://www.ibm.com/history/deep-blue" target="_blank" rel="noopener noreferrer">IBM — تاریخچه Deep Blue</a>
+          <p class="small-note">این صفحه یک محتوای آموزشی عمومی است. پیش از انتشار رسمی، لینک‌ها و اطلاعات را دوباره بررسی و تاریخ آخرین به‌روزرسانی را اضافه کن.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#home"><span class="brand-mark">✦</span><span>NEURAL AI<small>دانشنامه هوش مصنوعی</small></span></a>
+        <p style="margin-top:16px">یک پروژه آموزشی فارسی برای آشنایی با مفاهیم، ابزارها، تاریخچه و کاربردهای هوش مصنوعی. محتوای این سایت جایگزین نظر متخصصان یا منابع علمی تخصصی نیست.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--text);font-size:15px">دسترسی سریع</h3>
+        <div class="footer-links">
+          <a href="#about">مفاهیم پایه</a>
+          <a href="#history">تاریخچه</a>
+          <a href="#tools">ابزارها</a>
+          <a href="#learn">یادگیری</a>
+          <a href="#ethics">اخلاق و امنیت</a>
+          <a href="#sources">منابع</a>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:11px">
+      © <span id="year"></span> NEURAL AI — ساخته‌شده برای یادگیری
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="بازگشت به بالای صفحه">↑</button>
+
+  <script>
+    "use strict";
+
+    // ------------------------------
+    // تنظیم منوی موبایل
+    // ------------------------------
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("show");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // ------------------------------
+    // جست‌وجوی کارت‌های ابزار
+    // ------------------------------
+    const toolSearch = document.getElementById("toolSearch");
+    const toolCards = [...document.querySelectorAll(".tool-card")];
+    const toolCount = document.getElementById("toolCount");
+    const emptyTools = document.getElementById("emptyTools");
+
+    function filterTools() {
+      const query = toolSearch.value.trim().toLocaleLowerCase("fa");
+      let visible = 0;
+
+      toolCards.forEach((card) => {
+        const content = (card.innerText + " " + card.dataset.search).toLocaleLowerCase("fa");
+        const match = content.includes(query);
+        card.style.display = match ? "flex" : "none";
+        if (match) visible += 1;
+      });
+
+      toolCount.textContent = `${visible} ابزار`;
+      emptyTools.style.display = visible === 0 ? "block" : "none";
+    }
+
+    toolSearch.addEventListener("input", filterTools);
+
+    // ------------------------------
+    // جست‌وجوی واژه‌نامه
+    // ------------------------------
+    const glossarySearch = document.getElementById("glossarySearch");
+    const glossaryItems = [...document.querySelectorAll(".glossary-item")];
+    const glossaryCount = document.getElementById("glossaryCount");
+
+    function filterGlossary() {
+      const query = glossarySearch.value.trim().toLocaleLowerCase("fa");
+      let visible = 0;
+
+      glossaryItems.forEach((item) => {
+        const content = (item.innerText + " " + item.dataset.term).toLocaleLowerCase("fa");
+        const match = content.includes(query);
+        item.style.display = match ? "block" : "none";
+        if (match) visible += 1;
+      });
+
+      glossaryCount.textContent = `${visible} اصطلاح`;
+    }
+
+    glossarySearch.addEventListener("input", filterGlossary);
+
+    // ------------------------------
+    // باز و بسته کردن پرسش‌های متداول
+    // ------------------------------
+    document.querySelectorAll(".accordion-trigger").forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".accordion-item");
+        const isOpen = item.classList.toggle("open");
+        button.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+
+    // ------------------------------
+    // کپی نمونه پرامپت
+    // ------------------------------
+    const copyPromptButton = document.getElementById("copyPrompt");
+    const promptExample = document.getElementById("promptExample");
+    const copyStatus = document.getElementById("copyStatus");
+
+    copyPromptButton.addEventListener("click", async () => {
+      const text = promptExample.innerText;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent = "متن کپی شد.";
+      } catch (error) {
+        const temporary = document.createElement("textarea");
+        temporary.value = text;
+        document.body.appendChild(temporary);
+        temporary.select();
+        const copied = document.execCommand("copy");
+        temporary.remove();
+        copyStatus.textContent = copied ? "متن کپی شد." : "کپی خودکار ممکن نشد؛ متن را دستی انتخاب کن.";
+      }
+
+      window.setTimeout(() => {
+        copyStatus.textContent = "";
+      }, 2500);
+    });
+
+    // ------------------------------
+    // آزمون سه‌سؤالی
+    // ------------------------------
+    const quizQuestions = [
+      {
+        question: "کدام گزینه تعریف مناسب‌تری از یادگیری ماشین است؟",
+        options: [
+          "ساخت رایانه‌هایی که فقط سریع‌تر تایپ می‌کنند",
+          "یادگیری الگو از داده برای پیش‌بینی یا تصمیم‌گیری",
+          "ذخیره‌کردن همه پاسخ‌ها به شکل دستی"
+        ],
+        answer: 1,
+        explanation: "یادگیری ماشین از داده‌ها برای آموختن الگوها و انجام وظایف استفاده می‌کند."
+      },
+      {
+        question: "پرامپت در ابزارهای هوش مصنوعی به چه معناست؟",
+        options: [
+          "دستور یا ورودی‌ای که به مدل می‌دهیم",
+          "نام دیگر پردازنده رایانه",
+          "نوعی کابل اینترنت"
+        ],
+        answer: 0,
+        explanation: "پرامپت همان متن یا ورودی‌ای است که درخواست ما را برای مدل مشخص می‌کند."
+      },
+      {
+        question: "اگر پاسخ مدل درباره یک موضوع مهم باشد، چه کاری بهتر است؟",
+        options: [
+          "بدون بررسی آن را منتشر کنیم",
+          "فقط به لحن مطمئن پاسخ اعتماد کنیم",
+          "آن را با منابع معتبر و مستقل بررسی کنیم"
+        ],
+        answer: 2,
+        explanation: "مدل‌ها ممکن است اشتباه کنند؛ بررسی منابع برای اطلاعات مهم ضروری است."
+      }
+    ];
+
+    const quizArea = document.getElementById("quizArea");
+    const quizResult = document.getElementById("quizResult");
+    const nextQuestionButton = document.getElementById("nextQuestion");
+    const restartQuizButton = document.getElementById("restartQuiz");
+
+    let currentQuestion = -1;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      answered = false;
+      quizResult.textContent = "";
+
+      const item = quizQuestions[currentQuestion];
+      quizArea.innerHTML = `
+        <div class="quiz-question">${currentQuestion + 1}. ${item.question}</div>
+        <div class="quiz-options">
+          ${item.options.map((option, index) => `
+            <button class="quiz-option" type="button" data-index="${index}">
+              ${option}
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      quizArea.querySelectorAll(".quiz-option").forEach((button) => {
+        button.addEventListener("click", () => chooseAnswer(Number(button.dataset.index)));
+      });
+
+      nextQuestionButton.textContent = currentQuestion === 0 ? "سؤال بعدی" : "سؤال بعدی";
+      nextQuestionButton.disabled = true;
+    }
+
+    function chooseAnswer(selectedIndex) {
+      if (answered) return;
+      answered = true;
+
+      const item = quizQuestions[currentQuestion];
+      const options = [...quizArea.querySelectorAll(".quiz-option")];
+
+      options.forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.answer) {
+          button.style.borderColor = "var(--cyan)";
+          button.style.background = "rgba(81,228,237,.12)";
+        }
+        if (index === selectedIndex) {
+          button.classList.add("selected");
+        }
+      });
+
+      if (selectedIndex === item.answer) {
+        score += 1;
+        quizResult.textContent = "آفرین! پاسخ درست است. " + item.explanation;
+      } else {
+        quizResult.textContent = "این پاسخ درست نیست. " + item.explanation;
+      }
+
+      nextQuestionButton.disabled = false;
+      nextQuestionButton.textContent = currentQuestion === quizQuestions.length - 1 ? "دیدن نتیجه" : "سؤال بعدی";
+    }
+
+    function startQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      nextQuestionButton.style.display = "inline-flex";
+      restartQuizButton.style.display = "none";
+      renderQuestion();
+    }
+
+    function showQuizResult() {
+      quizArea.innerHTML = `<h3>آزمون تمام شد!</h3><p class="muted">از ${quizQuestions.length} سؤال، به ${score} سؤال پاسخ درست دادی.</p>`;
+      quizResult.textContent = score === quizQuestions.length
+        ? "عالی بود! همه پاسخ‌ها درست بودند."
+        : "خوب بود؛ با مرور بخش‌های آموزشی می‌توانی نتیجه‌ات را بهتر کنی.";
+      nextQuestionButton.style.display = "none";
+      restartQuizButton.style.display = "inline-flex";
+    }
+
+    nextQuestionButton.addEventListener("click", () => {
+      if (currentQuestion === -1) {
+        startQuiz();
+        return;
+      }
+
+      if (!answered) return;
+
+      if (currentQuestion < quizQuestions.length - 1) {
+        currentQuestion += 1;
+        renderQuestion();
+      } else {
+        showQuizResult();
+      }
+    });
+
+    restartQuizButton.addEventListener("click", startQuiz);
+
+    // ------------------------------
+    // دکمه بازگشت به بالای صفحه
+    // ------------------------------
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("visible", window.scrollY > 500);
+    });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ------------------------------
+    // نمایش سال جاری در فوتر
+    // ------------------------------
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
